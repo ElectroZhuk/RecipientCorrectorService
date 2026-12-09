@@ -1,0 +1,7 @@
+﻿services:
+  recipientcorrectorservice:
+    image: recipientcorrectorservice
+    build:
+      context: .
+      dockerfile: RecipientCorrectorService/Dockerfile
+
