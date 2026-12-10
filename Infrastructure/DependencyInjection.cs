@@ -14,16 +14,14 @@ public static class DependencyInjection
     {
         return serviceCollection.AddDataAccess(config, "Docker");
     }
-    
+
     public static void ApplyMigrations(this IServiceScope scope)
     {
         var context = scope.ServiceProvider.GetRequiredService<DomainRuleDbContext>();
-    
+
         context.Database.Migrate();
-        
-        scope.Dispose();
     }
-    
+
     private static IServiceCollection AddDataAccess(this IServiceCollection serviceCollection, IConfigurationManager configuration, string connectionStringPath)
     {
         serviceCollection.AddDbContext<DomainRuleDbContext>(options =>
