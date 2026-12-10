@@ -7,17 +7,19 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["RecipientCorrectorService/RecipientCorrectorService.csproj", "RecipientCorrectorService/"]
-RUN dotnet restore "RecipientCorrectorService/RecipientCorrectorService.csproj"
+COPY ["Api/Api.csproj", "Api/"]
+COPY ["Infrastructure/Infrastructure.csproj", "Infrastructure/"]
+COPY ["Domain/Domain.csproj", "Domain/"]
+RUN dotnet restore "Api/Api.csproj"
 COPY . .
-WORKDIR "/src/RecipientCorrectorService"
-RUN dotnet build "./RecipientCorrectorService.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/Api"
+RUN dotnet build "./Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./RecipientCorrectorService.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./Api.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "RecipientCorrectorService.dll"]
+ENTRYPOINT ["dotnet", "Api.dll"]

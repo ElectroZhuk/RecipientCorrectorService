@@ -1,7 +1,27 @@
 ﻿services:
   recipientcorrectorservice:
     image: recipientcorrectorservice
+    container_name: recipient_corrector
     build:
       context: .
-      dockerfile: RecipientCorrectorService/Dockerfile
+      dockerfile: Api/Dockerfile
 
+  postgres:
+    image: postgres:latest
+    container_name: recipient_corrector_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: recipient_corrector
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d recipient_corrector"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
