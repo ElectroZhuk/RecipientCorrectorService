@@ -1,12 +1,13 @@
 using Domain.Repositories;
 using Infrastructure.Persistence;
+using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Infrastructure;
 
-public static class Extensions
+public static class DependencyInjection
 {
     public static IServiceCollection AddDockerDataAccess(this IServiceCollection serviceCollection,
         IConfigurationManager config)
@@ -18,7 +19,6 @@ public static class Extensions
     {
         var context = scope.ServiceProvider.GetRequiredService<DomainRuleDbContext>();
     
-        context.Database.CanConnect();
         context.Database.Migrate();
         
         scope.Dispose();
@@ -30,7 +30,7 @@ public static class Extensions
         {
             options.UseNpgsql(configuration.GetConnectionString(connectionStringPath));
         });
-        serviceCollection.AddScoped<IDomainRulesRepository, IDomainRulesRepository>();
+        serviceCollection.AddScoped<IDomainRulesRepository, DomainRulesRepository>();
 
         return serviceCollection;
     }
