@@ -1,10 +1,20 @@
-﻿services:
+﻿
+services:
   recipientcorrectorservice:
     image: recipientcorrectorservice
     container_name: recipient_corrector
     build:
       context: .
       dockerfile: Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__Docker: "Host=postgres;Port=5432;Database=recipient_corrector;Username=postgres;Password=postgres"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   postgres:
     image: postgres:16-alpine

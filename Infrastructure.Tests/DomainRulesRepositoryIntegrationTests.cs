@@ -1,6 +1,5 @@
 using Application.Exceptions;
 using Domain.Models;
-using Domain.Repositories;
 using Domain.ValueObjects;
 using FluentAssertions;
 using Infrastructure.Persistence;
