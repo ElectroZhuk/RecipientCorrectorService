@@ -30,7 +30,7 @@ public class DomainRulesRepository(DomainRuleDbContext db) : IDomainRulesReposit
         var foundRule = await FindAsync(rule.EmailDomain, ct);
 
         if (foundRule is not null)
-            throw new RuleNotFoundByDomainException(rule.EmailDomain.Name);
+            throw new RuleAlreadyExistException(rule.EmailDomain.Name);
 
         var createdRule = rule.ToEntity();
         await db.DomainRules.AddAsync(createdRule, ct);
