@@ -1,3 +1,4 @@
+using Application.Exceptions;
 using Application.Models;
 using Application.Repositories;
 using Domain.Models;
@@ -29,7 +30,7 @@ public class DomainRulesRepository(DomainRuleDbContext db) : IDomainRulesReposit
         var foundRule = await FindAsync(rule.EmailDomain, ct);
 
         if (foundRule is not null)
-            throw new InvalidOperationException();
+            throw new RuleNotFoundByDomainException(rule.EmailDomain.Name);
 
         var createdRule = rule.ToEntity();
         await db.DomainRules.AddAsync(createdRule, ct);
@@ -65,7 +66,7 @@ public class DomainRulesRepository(DomainRuleDbContext db) : IDomainRulesReposit
             .FirstOrDefaultAsync(r => r.Id == id, ct);
 
         if (foundRule is null)
-            throw new InvalidOperationException();
+            throw new RuleNotFoundByIdException(id);
 
         foundRule.Addresses.Clear();
 
@@ -94,7 +95,7 @@ public class DomainRulesRepository(DomainRuleDbContext db) : IDomainRulesReposit
         var foundRule = await db.DomainRules.AsNoTracking().FirstOrDefaultAsync(r => r.Id == id, ct);
 
         if (foundRule is null)
-            throw new InvalidOperationException();
+            throw new RuleNotFoundByIdException(id);
 
         db.DomainRules.Remove(foundRule);
         await db.SaveChangesAsync(ct);

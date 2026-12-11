@@ -1,4 +1,5 @@
 using System.Net.Mail;
+using Domain.Exceptions;
 
 namespace Domain.ValueObjects;
 
@@ -9,7 +10,7 @@ public record EmailAddress
     public EmailAddress(string value)
     {
         if (!IsValid(value))
-            throw new ArgumentException("Not a valid email address", nameof(value));
+            throw new InvalidEmailAddressException(value);
 
         Value = value;
     }

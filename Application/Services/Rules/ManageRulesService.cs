@@ -1,4 +1,5 @@
 using Application.Dtos;
+using Application.Exceptions;
 using Application.Mapping;
 using Application.Repositories;
 using Domain.Models;
@@ -11,29 +12,35 @@ public class ManageRulesService(IRulesRepository rules) : IManageRulesService
     public async Task<GetRuleDto> Create(CreateRuleDto request, CancellationToken ct)
     {
         var rule = request.ToDomain();
-        var foundRule = await Find(rule.EmailDomain.Name, ct);
+        var foundRule = await rules.FindAsync(new EmailDomain(request.Domain), ct);
         
         if (foundRule is not null)
-            throw new InvalidOperationException();
+            throw new RuleAlreadyExistException(foundRule.Rule.EmailDomain.Name);
         
         var createdRule = await rules.CreateAsync(rule, ct);
 
         return createdRule.ToGetResponse();
     }
 
-    public async Task<GetRuleDto?> Get(Guid id, CancellationToken ct)
+    public async Task<GetRuleDto> Get(Guid id, CancellationToken ct)
     {
         var foundRule = await rules.GetAsync(id, ct);
         var result = foundRule?.ToGetResponse();
 
+        if (result is null)
+            throw new RuleNotFoundByIdException(id);
+
         return result;
     }
 
-    public async Task<GetRuleDto?> Find(string domainName, CancellationToken ct)
+    public async Task<GetRuleDto> Find(string domainName, CancellationToken ct)
     {
         var domain = new EmailDomain(domainName);
         var foundRule = await rules.FindAsync(domain, ct);
         var result = foundRule?.ToGetResponse();
+
+        if (result is null)
+            throw new RuleNotFoundByDomainException(domainName);
 
         return result;
     }
@@ -83,7 +90,7 @@ public class ManageRulesService(IRulesRepository rules) : IManageRulesService
     {
         var foundRule = await Get(id, ct);
         if (foundRule is null)
-            throw new InvalidOperationException();
+            throw new RuleNotFoundByIdException(id);
 
         return foundRule.ToDomain();
     }

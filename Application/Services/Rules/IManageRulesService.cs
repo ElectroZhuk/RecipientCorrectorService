@@ -6,9 +6,9 @@ public interface IManageRulesService
 {
     Task<GetRuleDto> Create(CreateRuleDto request, CancellationToken ct);
 
-    Task<GetRuleDto?> Get(Guid id, CancellationToken ct);
+    Task<GetRuleDto> Get(Guid id, CancellationToken ct);
 
-    Task<GetRuleDto?> Find(string domainName, CancellationToken ct);
+    Task<GetRuleDto> Find(string domainName, CancellationToken ct);
 
     Task Delete(Guid id, CancellationToken ct);
 

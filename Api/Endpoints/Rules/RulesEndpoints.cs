@@ -31,9 +31,6 @@ public static class RulesEndpoints
     {
         var found = await rulesService.Get(id, ct);
 
-        if (found is null)
-            throw new ArgumentException();
-
         return found.ToGetResponse();
     }
 

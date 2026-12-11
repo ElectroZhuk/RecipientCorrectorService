@@ -1,3 +1,5 @@
+using Domain.Exceptions;
+
 namespace Domain.ValueObjects;
 
 public record EmailDomain
@@ -7,7 +9,7 @@ public record EmailDomain
     public EmailDomain(string name)
     {
         if (!IsValid(name))
-            throw new ArgumentException("Not a valid domain name", nameof(name));
+            throw new InvalidEmailDomainException(name);
         
         Name = name;
     }
