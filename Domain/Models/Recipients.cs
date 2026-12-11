@@ -2,22 +2,15 @@ using Domain.ValueObjects;
 
 namespace Domain.Models;
 
-public class Recipients
+public class Recipients(IEnumerable<EmailAddress> to, IEnumerable<EmailAddress> copy)
 {
     public IReadOnlyCollection<EmailAddress> To => _to;
     public IReadOnlyCollection<EmailAddress> Copy => _copy;
     public IReadOnlyCollection<EmailAddress> AllAddresses => _allAddresses;
 
-    private HashSet<EmailAddress> _to;
-    private HashSet<EmailAddress> _copy;
-    private HashSet<EmailAddress> _allAddresses;
-
-    public Recipients(IEnumerable<EmailAddress> to, IEnumerable<EmailAddress> copy)
-    {
-        _to = [.. to];
-        _copy = [.. copy];
-        _allAddresses = [.. to, .. copy];
-    }
+    private HashSet<EmailAddress> _to = [.. to];
+    private HashSet<EmailAddress> _copy = [.. copy];
+    private HashSet<EmailAddress> _allAddresses = [.. to, .. copy];
 
     public Recipients ApplyRule(DomainRule rule)
     {

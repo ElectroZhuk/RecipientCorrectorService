@@ -1,10 +1,14 @@
 using Api.Endpoints.Recipients;
 using Api.Endpoints.Rules;
+using Api.Exceptions;
 using Application;
 using Infrastructure;
 using Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -28,5 +32,7 @@ app.UseHttpsRedirection();
 
 app.MapRecipientsEndpoints();
 app.MapRulesEndpoints();
+
+app.UseExceptionHandler();
 
 app.Run();

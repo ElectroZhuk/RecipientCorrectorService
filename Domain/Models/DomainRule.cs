@@ -1,3 +1,4 @@
+using Domain.Exceptions;
 using Domain.ValueObjects;
 
 namespace Domain.Models;
@@ -15,13 +16,13 @@ public class DomainRule
         foreach (var address in excludeAddresses)
         {
             if (address.Domain != domain)
-                throw new ArgumentException("Provided domain doesnt match with email domain", nameof(excludeAddresses));
+                throw new RuleDomainMismatch(domain.Name, address.Domain.Name);
         }
         
         foreach (var address in includeAddresses)
         {
             if (address.Domain != domain)
-                throw new ArgumentException("Provided domain doesnt match with email domain", nameof(includeAddresses));
+                throw new RuleDomainMismatch(domain.Name, address.Domain.Name);
         }
         
         EmailDomain = domain;
