@@ -14,11 +14,12 @@ public class DomainRulesRepository(DomainRuleDbContext db) : IDomainRulesReposit
 
         var foundRules = await db.DomainRules
             .Where(r => domainNames.Contains(r.Domain))
+            .Include(r => r.Addresses)
             .ToListAsync(cancellationToken);
 
         return foundRules.Select(r => new DomainRule(
             new EmailDomain(r.Domain),
-            r.ExcludeAddresses.Select(a => new EmailAddress(a)).ToHashSet(),
-            r.IncludeAddresses.Select(a => new EmailAddress(a)).ToHashSet())).ToList();
+            r.Addresses.Where(a => a.Kind == AddressKind.Exclude).Select(a => new EmailAddress(a.Address)).ToHashSet(),
+            r.Addresses.Where(a => a.Kind == AddressKind.Include).Select(a => new EmailAddress(a.Address)).ToHashSet())).ToList();
     }
 }

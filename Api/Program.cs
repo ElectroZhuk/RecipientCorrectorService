@@ -1,7 +1,7 @@
+using Api.Endpoints.Recipients;
 using Application;
 using Infrastructure;
 using Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,10 +17,14 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
-    
-    app.Services.CreateScope().ApplyMigrations();
+
+    using var scope = app.Services.CreateScope();
+    scope.ApplyMigrations();
+    scope.SeedDomainRules();
 }
 
 app.UseHttpsRedirection();
+
+app.MapRecipientsEndpoints();
 
 app.Run();
