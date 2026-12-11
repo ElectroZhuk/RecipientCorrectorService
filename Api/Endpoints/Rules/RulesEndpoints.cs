@@ -1,6 +1,7 @@
 using Api.Dtos.Rules;
 using Api.Mapping;
 using Application.Services.Rules;
+using SharpGrip.FluentValidation.AutoValidation.Endpoints.Extensions;
 
 namespace Api.Endpoints.Rules;
 
@@ -8,7 +9,8 @@ public static class RulesEndpoints
 {
     public static void MapRulesEndpoints(this IEndpointRouteBuilder builder)
     {
-        var group = builder.MapGroup("/api/v1/rules");
+        var group = builder.MapGroup("/api/v1/rules")
+            .AddFluentValidationAutoValidation();
 
         group.MapPost("/create", CreateAsync);
         group.MapGet("/{id:Guid}", GetAsync);

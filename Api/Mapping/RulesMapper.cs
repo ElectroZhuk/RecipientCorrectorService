@@ -10,8 +10,8 @@ public static class RulesMapper
         new()
         {
             Domain = source.Domain,
-            ExcludeAddresses = source.ExcludeAddresses,
-            IncludeAddresses = source.IncludeAddresses
+            ExcludeAddresses = source.ExcludeAddresses ?? [],
+            IncludeAddresses = source.IncludeAddresses ?? []
         };
 
     public static GetRuleResponse ToGetResponse(this GetRuleDto dto) => 
