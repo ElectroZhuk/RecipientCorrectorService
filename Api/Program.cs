@@ -2,10 +2,13 @@ using Api.Endpoints.Recipients;
 using Api.Endpoints.Rules;
 using Api.Exceptions;
 using Application;
+using FluentValidation;
 using Infrastructure;
 using Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly, includeInternalTypes: true);
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
