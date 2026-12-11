@@ -1,7 +1,6 @@
 using Application.Dtos;
-using Domain.Models;
 
-namespace Application.Services;
+namespace Application.Services.Recipients;
 
 public interface ICorrectRecipientsService
 {

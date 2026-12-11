@@ -1,9 +1,8 @@
 using Application.Dtos;
 using Application.Mapping;
-using Domain.Models;
 using Domain.Repositories;
 
-namespace Application.Services;
+namespace Application.Services.Recipients;
 
 public class CorrectRecipientsService(IDomainRulesRepository domainRulesRepository) : ICorrectRecipientsService
 {

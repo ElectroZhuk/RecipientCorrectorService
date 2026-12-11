@@ -1,3 +1,4 @@
+using Application.Repositories;
 using Domain.Repositories;
 using Infrastructure.Persistence;
 using Infrastructure.Repositories;
@@ -29,6 +30,7 @@ public static class DependencyInjection
             options.UseNpgsql(configuration.GetConnectionString(connectionStringPath));
         });
         serviceCollection.AddScoped<IDomainRulesRepository, DomainRulesRepository>();
+        serviceCollection.AddScoped<IRulesRepository, DomainRulesRepository>();
 
         return serviceCollection;
     }
