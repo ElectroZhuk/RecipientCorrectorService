@@ -22,12 +22,8 @@ public class Recipients
     public Recipients ApplyRule(DomainRule rule)
     {
         if (rule.ExcludeAddresses.Overlaps(_allAddresses))
-        {
             return new(_to.Except(rule.IncludeAddresses), _copy.Except(rule.IncludeAddresses));
-        }
-        else
-        {
-            return new(_to, _copy.Union(rule.IncludeAddresses));
-        }
+        
+        return new(_to, _copy.Union(rule.IncludeAddresses));
     }
 }

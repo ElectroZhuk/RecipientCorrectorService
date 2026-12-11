@@ -1,4 +1,5 @@
 using Api.Endpoints.Recipients;
+using Api.Endpoints.Rules;
 using Application;
 using Infrastructure;
 using Infrastructure.Persistence;
@@ -26,5 +27,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapRecipientsEndpoints();
+app.MapRulesEndpoints();
 
 app.Run();

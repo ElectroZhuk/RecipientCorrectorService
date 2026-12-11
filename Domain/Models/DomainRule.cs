@@ -28,4 +28,16 @@ public class DomainRule
         ExcludeAddresses = excludeAddresses;
         IncludeAddresses = includeAddresses;
     }
+
+    public DomainRule WithExclude(IEnumerable<EmailAddress> addresses) => new(EmailDomain,
+        ExcludeAddresses.Union(addresses).ToHashSet(), IncludeAddresses);
+    
+    public DomainRule WithoutExclude(IEnumerable<EmailAddress> addresses) => new(EmailDomain,
+        ExcludeAddresses.Except(addresses).ToHashSet(), IncludeAddresses);
+    
+    public DomainRule WithInclude(IEnumerable<EmailAddress> addresses) => new(EmailDomain,
+        ExcludeAddresses, IncludeAddresses.Union(addresses).ToHashSet());
+    
+    public DomainRule WithoutInclude(IEnumerable<EmailAddress> addresses) => new(EmailDomain,
+        ExcludeAddresses, IncludeAddresses.Except(addresses).ToHashSet());
 }

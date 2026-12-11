@@ -1,6 +1,6 @@
 using Api.Dtos;
 using Api.Mapping;
-using Application.Services;
+using Application.Services.Recipients;
 
 namespace Api.Endpoints.Recipients;
 
@@ -8,7 +8,7 @@ public static class RecipientsEndpoints
 {
     public static void MapRecipientsEndpoints(this IEndpointRouteBuilder builder)
     {
-        var group = builder.MapGroup("/v1/api/recipients");
+        var group = builder.MapGroup("/api/v1/recipients");
 
         group.MapPost("/correct", CorrectAsync);
     }
@@ -17,11 +17,9 @@ public static class RecipientsEndpoints
         CancellationToken cancellationToken)
     {
         var recipientsDto = request.ToApplication();
-
         var correctionResult = await service.Correct(recipientsDto, cancellationToken);
-
         var response = correctionResult.ToResponse(request);
-
+        
         return response;
     }
 }
